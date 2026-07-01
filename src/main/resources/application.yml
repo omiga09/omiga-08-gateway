@@ -1,0 +1,104 @@
+spring:
+  application:
+    name: omiga08-gateway
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/omiga08_gateway?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: omar
+    password: omar@3000
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+    database-platform: org.hibernate.dialect.MySQLDialect
+    properties:
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+    clear-checksums: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: "info@mmconnectafrica.com"
+    password: "drwf uylh sgid zbzm"
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 10000
+          timeout: 20000
+          writetimeout: 20000
+    test-connection: true
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  upload-dir: uploads
+  frontend-url: http://localhost:4200
+  jwt:
+    secret: ${JWT_SECRET:your-very-secure-jwt-secret-key-256-bits-long}
+    expiration-ms: 86400000
+  otp:
+    expiry-minutes: 3
+    max-attempts: 3
+    resend-cooldown-seconds: 60
+  sms:
+    url: https://bulksms.fasthub.co.tz
+    clientId: "54637ab2-1ab8-4bf7-b6e8-ec8969b6decd"
+    clientSecret: "e3e568c6-5103-4447-b830-62ac747d470b"
+    source: KUZACAPITAL
+    enabled: true
+
+logging:
+  level:
+    com.kuza.kuzasokoni: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.mail: DEBUG
+    com.sun.mail: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+cors:
+  allowed-origins:
+    - http://localhost:3000
+    - http://localhost:3001
+    - https://kuza-sokoni.com
+    - https://admin.kuza-sokoni.com
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+  allowed-headers: "*"
+  allow-credentials: true
+
+  app:
+    frontend-url: http://localhost:4200

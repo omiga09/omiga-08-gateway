@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <include file="db/changelog/001-create-companies-table.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/002-create-users-table.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/003-create-api-services-table.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/004-create-rate-limits-table.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/005-create-request-logs-table.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/006-create-api-keys-table.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/007-create-api-service-instances-table.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/008-create-transformation-rules-table.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/009-create-field-transformation-rules-table.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/010-create-password-reset-tokens-table.xml" relativeToChangelogFile="false"/>
+</databaseChangeLog>
