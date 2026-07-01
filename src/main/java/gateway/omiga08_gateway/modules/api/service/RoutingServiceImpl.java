@@ -31,7 +31,7 @@ public class RoutingServiceImpl implements RoutingService {
         long startTime = System.currentTimeMillis();
         String requestId = requestLogService.generateRequestId();
         String sourceIp = request.getRemoteAddr();
-        String pathWithoutGatewayPrefix = fullPath.replaceFirst("^/api/gateway", "");
+        String pathWithoutGatewayPrefix = fullPath.replaceFirst("^/api/gateway|^/gateway", "");
 
         ApiService apiService = findMatchingService(pathWithoutGatewayPrefix);
         String apiKey = request.getHeader("X-API-Key");
